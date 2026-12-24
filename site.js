@@ -69,9 +69,9 @@ const reveal = new IntersectionObserver(entries => {
     });
   }
 }, {threshold:0.04});
-document.querySelectorAll('#horses > small, #horses > h2, .card, #about > *, #contacts > *')
+document.querySelectorAll('#horses > small, #horses > h2, .card, #about > *, #photos > :not(dialog), #contacts > *')
   .forEach(element => reveal.observe(element));
-const dialogs = [...document.querySelectorAll('dialog')];
+const dialogs = [...document.querySelectorAll('article dialog')];
 function showHorse(index) {
   const dialog = dialogs[index];
   const previous = dialogs.find(item => item.open);
@@ -111,3 +111,102 @@ function openLinkedHorse() {
 }
 window.addEventListener('hashchange', openLinkedHorse);
 openLinkedHorse();
+
+const root = document.documentElement;
+const theme = document.querySelector('#theme');
+function syncTheme() {
+  theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+}
+syncTheme();
+theme.onclick = () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  syncTheme();
+  try { localStorage.setItem('rutul-theme', root.dataset.theme); } catch {}
+};
+
+const hero = document.querySelector('#main');
+const header = document.querySelector('header');
+let pending = false;
+function updateScroll() {
+  pending = false;
+  header.classList.toggle('compact', scrollY > 40);
+  const offset = Math.max(0, Math.min(scrollY, hero.offsetHeight));
+  hero.style.setProperty('--shift', reduced.matches ? '0px' : offset * 0.18 + 'px');
+}
+updateScroll();
+window.addEventListener('scroll', () => {
+  if (!pending) requestAnimationFrame(updateScroll);
+  pending = true;
+}, {passive:true});
+reduced.addEventListener('change', updateScroll);
+
+const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
+document.querySelectorAll('article').forEach(article => {
+  const card = article.querySelector('.card');
+  article.addEventListener('pointermove', event => {
+    if (reduced.matches || !finePointer.matches || event.pointerType !== 'mouse') return;
+    const rect = article.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - .5;
+    const y = (event.clientY - rect.top) / rect.height - .5;
+    card.style.transform = 'perspective(950px) rotateX(' + (-9*y) + 'deg) rotateY(' + (10*x) + 'deg)';
+  });
+  const reset = () => card.style.removeProperty('transform');
+  article.addEventListener('pointerleave', reset);
+  article.addEventListener('focusin', reset);
+  reduced.addEventListener('change', reset);
+});
+
+const viewer = document.querySelector('#viewer');
+const frame = viewer.querySelector('img');
+const album = [
+  ...slides.map(([file, alt]) => ['images/' + file + '.webp', alt]),
+  ...Array.from(document.querySelectorAll('.portraits img:first-child, .passport img'),
+    img => [img.getAttribute('src'), img.alt])
+];
+// Keep the portrait between the landscapes and the six club horses.
+album.splice(3, 0, album.pop());
+let current = 0;
+let version = 0;
+async function displayPhoto(index) {
+  const request = ++version;
+  current = (index + album.length) % album.length;
+  const [src, alt] = album[current];
+  const caption = viewer.querySelector('span');
+  const image = new Image();
+  image.src = src;
+  try {
+    await image.decode();
+  } catch {
+    if (request === version) caption.textContent = 'Не удалось загрузить фото';
+    return;
+  }
+  if (request !== version) return;
+  frame.src = src;
+  frame.alt = alt;
+  caption.textContent = (current + 1) + ' / ' + album.length + ' · ' + alt;
+  if (!reduced.matches) frame.animate([{opacity:.4,scale:.985},{opacity:1,scale:1}], {duration:280});
+}
+document.querySelectorAll('[data-photo]').forEach(button => {
+  button.onclick = () => {
+    viewer.showModal();
+    displayPhoto(Number(button.dataset.photo));
+  };
+});
+viewer.querySelectorAll('.viewer-controls button').forEach((button, i) => {
+  button.onclick = () => displayPhoto(current + (i ? 1 : -1));
+});
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') displayPhoto(current - 1);
+  if (event.key === 'ArrowRight') displayPhoto(current + 1);
+});
+let start;
+frame.addEventListener('touchstart', event => {
+  start = event.touches.length === 1 ? event.touches[0] : null;
+}, {passive:true});
+frame.addEventListener('touchend', event => {
+  if (!start) return;
+  const dx = event.changedTouches[0].clientX - start.clientX;
+  const dy = event.changedTouches[0].clientY - start.clientY;
+  if (Math.abs(dx) > Math.max(45, Math.abs(dy))) displayPhoto(current + (dx < 0 ? 1 : -1));
+  start = null;
+});

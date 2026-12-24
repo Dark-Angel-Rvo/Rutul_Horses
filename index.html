@@ -7,10 +7,16 @@
   <meta name="description" content="Знакомьтесь с конным клубом Rutul Horse в селе Рутул. Фотографии лошадей, их характеры и жизнь на горных пастбищах Дагестана.">
   <meta name="theme-color" content="#172d24">
   <link rel="icon" href="images/swg-horse.svg">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="site.js"></script>
+  <script>
+    try {
+      if (localStorage.getItem('rutul-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="site.js?v=2"></script>
 </head>
 <body>
+  <div class="splash" aria-hidden="true"><img src="images/swg-horse.svg" alt=""><span>Rutul Horse</span></div>
   <svg class="symbols" aria-hidden="true"><defs>
     <path id="icon-shoe" d="M5 21C3 17 2 14 2 10a10 9 0 0 1 20 0c0 4-1 7-3 11l-5-2c2-3 3-6 3-9a5 5 0 0 0-10 0c0 3 1 6 3 9zM5 11h.2M19 11h.2M6 16h.2M18 16h.2M8 5h.2M16 5h.2"/>
     <path id="icon-peak" d="M1 20 10 4l5 9 3-5 5 12H1M6 11l3 2 2-3 3 2"/>
@@ -25,11 +31,16 @@
   </defs></svg>
   <header>
     <a class="brand" href="#main"><img src="images/swg-horse.svg" alt="">Rutul Horse</a>
+    <button id="theme" aria-label="Тёмная тема" aria-pressed="false">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+    </button>
     <button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
     <nav id="nav">
       <a href="#main">Главная</a>
       <a href="#horses">Наши лошади</a>
       <a href="#about">О клубе</a>
+      <a href="#photos">Галерея</a>
       <a href="#contacts"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg> Как нас найти</a>
     </nav>
   </header>
@@ -70,8 +81,8 @@
                   <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-age"/></svg>Возраст</dt><dd>2 года</dd>
                   <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-coat"/></svg>Масть</dt><dd>Гнедая</dd>
                   <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-heart"/></svg>Характер</dt><dd>Шустрый, добрый</dd>
-                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-pulse"/></svg>Выносливость</dt><dd>85%</dd>
-                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-speed"/></svg>Скорость</dt><dd>90%</dd>
+                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-pulse"/></svg>Выносливость</dt><dd class="rating" style="--value:85%">85%</dd>
+                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-speed"/></svg>Скорость</dt><dd class="rating" style="--value:90%">90%</dd>
                 </dl>
                 <button class="next">Следующая лошадь <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
               </div>
@@ -95,8 +106,8 @@
                   <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-age"/></svg>Возраст</dt><dd>5 лет</dd>
                   <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-coat"/></svg>Масть</dt><dd>Вороная</dd>
                   <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-heart"/></svg>Характер</dt><dd>Умный, послушный, сильный</dd>
-                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-pulse"/></svg>Выносливость</dt><dd>98%</dd>
-                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-speed"/></svg>Скорость</dt><dd>96%</dd>
+                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-pulse"/></svg>Выносливость</dt><dd class="rating" style="--value:98%">98%</dd>
+                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-speed"/></svg>Скорость</dt><dd class="rating" style="--value:96%">96%</dd>
                 </dl>
                 <button class="next">Следующая лошадь <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
               </div>
@@ -120,8 +131,8 @@
                   <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-age"/></svg>Возраст</dt><dd>4 года</dd>
                   <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-coat"/></svg>Масть</dt><dd>Караковая</dd>
                   <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-heart"/></svg>Характер</dt><dd>Спокойный, прожорлив</dd>
-                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-pulse"/></svg>Выносливость</dt><dd>92%</dd>
-                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-speed"/></svg>Скорость</dt><dd>82%</dd>
+                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-pulse"/></svg>Выносливость</dt><dd class="rating" style="--value:92%">92%</dd>
+                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-speed"/></svg>Скорость</dt><dd class="rating" style="--value:82%">82%</dd>
                 </dl>
                 <button class="next">Следующая лошадь <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
               </div>
@@ -145,8 +156,8 @@
                   <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-age"/></svg>Возраст</dt><dd>3 года</dd>
                   <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-coat"/></svg>Масть</dt><dd>Рыжая</dd>
                   <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-heart"/></svg>Характер</dt><dd>Чуткий, резвый, добрый</dd>
-                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-pulse"/></svg>Выносливость</dt><dd>94%</dd>
-                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-speed"/></svg>Скорость</dt><dd>92%</dd>
+                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-pulse"/></svg>Выносливость</dt><dd class="rating" style="--value:94%">94%</dd>
+                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-speed"/></svg>Скорость</dt><dd class="rating" style="--value:92%">92%</dd>
                 </dl>
                 <button class="next">Следующая лошадь <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
               </div>
@@ -170,8 +181,8 @@
                   <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-age"/></svg>Возраст</dt><dd>6 лет</dd>
                   <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-coat"/></svg>Масть</dt><dd>Темно-гнедая</dd>
                   <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-heart"/></svg>Характер</dt><dd>Храбрый, уверенный</dd>
-                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-pulse"/></svg>Выносливость</dt><dd>99%</dd>
-                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-speed"/></svg>Скорость</dt><dd>88%</dd>
+                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-pulse"/></svg>Выносливость</dt><dd class="rating" style="--value:99%">99%</dd>
+                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-speed"/></svg>Скорость</dt><dd class="rating" style="--value:88%">88%</dd>
                 </dl>
                 <button class="next">Следующая лошадь <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
               </div>
@@ -195,8 +206,8 @@
                   <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-age"/></svg>Возраст</dt><dd>4 года</dd>
                   <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-coat"/></svg>Масть</dt><dd>Серая</dd>
                   <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-heart"/></svg>Характер</dt><dd>Энергичный, преданный</dd>
-                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-pulse"/></svg>Выносливость</dt><dd>91%</dd>
-                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-speed"/></svg>Скорость</dt><dd>95%</dd>
+                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-pulse"/></svg>Выносливость</dt><dd class="rating" style="--value:91%">91%</dd>
+                  <dt><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-speed"/></svg>Скорость</dt><dd class="rating" style="--value:95%">95%</dd>
                 </dl>
                 <button class="next">Следующая лошадь <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
               </div>
@@ -220,6 +231,25 @@
           <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-leaf"/></svg>Жизнь на пастбище</summary><p>Наши лошади пасутся в горах круглый год. На альпийских лугах они едят свежую траву и пьют воду из родников.</p></details>
         </div>
       </div>
+    </section>
+    <section id="photos">
+      <small><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v15H2zM2 17l6-6 6 6 4-4 4 4M17 9a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Фотогалерея</small>
+      <h2>Лошади в кадре</h2>
+      <div class="mosaic">
+        <button data-photo="1" aria-label="Открыть галерею"><img loading="lazy" src="images/meadow.webp" alt="Лошади на закатном лугу"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg> Все 10 фото</span></button>
+        <button data-photo="7"><img loading="lazy" src="images/horse-4.webp" alt="Тарлан"></button>
+        <button data-photo="2"><img loading="lazy" src="images/dusk.webp" alt="Лошади в золотистой дымке"></button>
+        <button data-photo="0"><img loading="lazy" src="images/rutul.webp" alt="Горная долина"></button>
+      </div>
+      <dialog id="viewer" aria-label="Фотогалерея">
+        <form method="dialog"><button aria-label="Закрыть галерею"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        <img alt="">
+        <div class="viewer-controls">
+          <button aria-label="Предыдущий кадр"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+          <span aria-live="polite"></span>
+          <button aria-label="Следующий кадр"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </dialog>
     </section>
     <section id="contacts">
       <div>
