@@ -215,7 +215,72 @@ const award = document.querySelector('#award');
 document.querySelector('#lucky').onclick = () => {
   award.showModal();
   award.scrollTop = 0;
+  celebrate();
 };
 award.addEventListener('click', event => {
   if (event.target === award) award.close();
 });
+
+let stopConfetti = () => {};
+award.addEventListener('close', () => {
+  if (!award.open) stopConfetti();
+});
+reduced.addEventListener('change', () => {
+  if (reduced.matches) stopConfetti();
+});
+
+function celebrate() {
+  stopConfetti();
+  if (reduced.matches) return;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'confetti';
+  canvas.setAttribute('aria-hidden', 'true');
+  // A manual popover paints above the modal without taking focus.
+  if (canvas.showPopover) canvas.popover = 'manual';
+  award.append(canvas);
+  canvas.showPopover?.();
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return canvas.remove();
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const density = Math.min(devicePixelRatio, 2);
+  canvas.width = w * density;
+  canvas.height = h * density;
+  ctx.scale(density, density);
+  const colors = ['#ffc44d', '#fff3bd', '#e69351', '#43d8aa', '#ffffff', '#f87478'];
+  const pieces = Array.from({length: w < 600 ? 76 : 140}, (_, i) => ({
+    side: i % 2 ? 1 : -1,
+    speed: .1 + Math.random() * .52,
+    lift: 1.15 + Math.random() * .65,
+    spin: 5 + Math.random() * 12,
+    delay: Math.random() * .23,
+    size: 5 + Math.random() * 6,
+    color: colors[i % colors.length]
+  }));
+  let frame;
+  stopConfetti = () => {
+    cancelAnimationFrame(frame);
+    canvas.remove();
+    stopConfetti = () => {};
+  };
+  const start = performance.now();
+  function draw(now) {
+    const elapsed = (now - start) / 1000;
+    if (!award.open || elapsed > 2.65) return stopConfetti();
+    ctx.clearRect(0, 0, w, h);
+    for (const p of pieces) {
+      const t = elapsed - p.delay;
+      if (t < 0) continue;
+      const x = w / 2 + p.side * Math.min(w, 1200) * (.49 - p.speed * (1 - Math.exp(-1.6*t)));
+      const y = h * (.76 - p.lift*t + .84*t*t);
+      ctx.save();
+      ctx.translate(x + 14 * Math.sin(t*p.spin), y);
+      ctx.rotate(p.side*t*p.spin);
+      ctx.scale(1, Math.cos(t*p.spin*.7));
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size/2, -p.size/4, p.size, p.size/2);
+      ctx.restore();
+    }
+    frame = requestAnimationFrame(draw);
+  }
+  frame = requestAnimationFrame(draw);
+}
