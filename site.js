@@ -210,3 +210,12 @@ frame.addEventListener('touchend', event => {
   if (Math.abs(dx) > Math.max(45, Math.abs(dy))) displayPhoto(current + (dx < 0 ? 1 : -1));
   start = null;
 });
+
+const award = document.querySelector('#award');
+document.querySelector('#lucky').onclick = () => {
+  award.showModal();
+  award.scrollTop = 0;
+};
+award.addEventListener('click', event => {
+  if (event.target === award) award.close();
+});

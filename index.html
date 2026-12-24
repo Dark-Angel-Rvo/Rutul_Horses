@@ -12,8 +12,8 @@
       if (localStorage.getItem('rutul-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="site.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=2.1">
+  <script defer src="site.js?v=2.1"></script>
 </head>
 <body>
   <div class="splash" aria-hidden="true"><img src="images/swg-horse.svg" alt=""><span>Rutul Horse</span></div>
@@ -262,6 +262,16 @@
       <iframe loading="lazy" title="Село Рутул на карте Дагестана" src="https://yandex.ru/map-widget/v1/?ll=47.4244%2C41.5361&amp;z=13"></iframe>
     </section>
   </main>
-  <footer><a class="brand" href="#main"><img src="images/swg-horse.svg" alt="">Rutul Horse</a><span>© 2026 Rutul Horse</span><a href="#main">Наверх <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-up"/></svg></a></footer>
+  <footer><a class="brand" href="#main"><img src="images/swg-horse.svg" alt="">Rutul Horse</a><span>© 2026 Rutul Horse</span><button id="lucky" aria-label="Золотая подкова" aria-haspopup="dialog" aria-controls="award"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-shoe"/></svg></button><a href="#main">Наверх <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-up"/></svg></a></footer>
+  <dialog id="award" aria-labelledby="award-title">
+    <form method="dialog"><button aria-label="Закрыть"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+    <div class="honour">
+      <small>Rutul Horse · 2026</small>
+      <img src="images/award.jpg" alt="Портрет сотрудника года" loading="lazy" width="824" height="1280">
+      <h2 id="award-title">Сотрудник года</h2>
+      <p>Победил единогласно. Все шесть лошадей проголосовали за него.</p>
+      <div aria-hidden="true">✦ ★ ✦</div>
+    </div>
+  </dialog>
 </body>
 </html>

@@ -287,3 +287,17 @@ nav a:last-child {margin:0}
   .splash span {animation:crest .45s .08s both}
   .intro {animation:rise .75s .52s backwards}
 }
+
+#lucky {width:44px;height:44px;color:var(--gold);border-radius:50%}
+#lucky svg {width:24px;height:24px;rotate:180deg}
+#lucky:hover,#lucky:focus-visible {background:#e7c48e22;transform:rotate(-12deg)}
+#award {width:min(420px,94vw);background:#10251c;color:#f8f6ef;border:1px solid #d4af73}
+#award form {z-index:1;right:9px;top:9px}
+.honour {margin:8px;padding:32px 16px 18px;border:1px solid #d4af7366;border-radius:12px;text-align:center}
+.honour small {display:block;color:var(--gold);font-size:10px}
+.honour small:before {display:none}
+.honour img {height:clamp(150px,34svh,310px);max-width:90%;width:auto;aspect-ratio:4/5;object-position:center 10%;margin:24px auto;border-radius:50%;box-shadow:0 0 0 4px #10251c,0 0 0 6px #d4af73,0 0 0 11px #d4af7320}
+.honour h2 {font-size:clamp(29px,8.5vw,43px);color:var(--gold);margin:28px 0 12px}
+.honour p {max-width:290px;margin:auto;font-size:16px;text-wrap:balance}
+.honour div {color:var(--gold);letter-spacing:.35em;margin-top:16px}
+@media(max-width:370px){footer .brand {font-size:18px;gap:4px}footer .brand img {height:34px}}
